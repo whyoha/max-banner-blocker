@@ -1,0 +1,17 @@
+/*
+ * Резервная защита на уровне CSS: если окно «Вход через мессенджер MAX»
+ * всё-таки успело появиться в DOM, оно и его подложка скрываются мгновенно,
+ * ещё до срабатывания JS-очистки.
+ */
+
+.modal[data-region="modal-container"]:has(a[href*="/auth/max"]),
+.modal:has(a[href*="/auth/max"]) {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+body:has(.modal a[href*="/auth/max"]) .modal-backdrop {
+  display: none !important;
+  pointer-events: none !important;
+}

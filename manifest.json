@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Блокировщик баннера MAX — Пегас",
+  "short_name": "No MAX Banner",
+  "version": "1.0.0",
+  "description": "Скрывает окно «Вход через мессенджер MAX» и блокирует скрипт local_bsubanner/banner на pegas.bsuedu.ru.",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Блокировщик баннера MAX — Пегас",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": ["https://pegas.bsuedu.ru/*"],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "max_banner_rules",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://pegas.bsuedu.ru/*"],
+      "js": ["inject-main.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://pegas.bsuedu.ru/*"],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
